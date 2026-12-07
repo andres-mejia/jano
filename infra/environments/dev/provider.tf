@@ -7,7 +7,7 @@
 variable "aws_profile" {
   description = "Perfil AWS local (SSO). Vacío en CI."
   type        = string
-  default     = "fintrack-dev"
+  default     = "teamcloud-tf"
 }
 
 locals {

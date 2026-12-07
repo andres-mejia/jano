@@ -1,6 +1,6 @@
 // Prueba manual de los agentes contra Bedrock (spec 008 T022, SC-004).
-//   AWS_PROFILE=fintrack-dev pnpm --filter @jano/backend probar-agentes
-//   AWS_PROFILE=fintrack-dev pnpm --filter @jano/backend probar-agentes --cuentas 3 --region "Comunitat Valenciana"
+//   AWS_PROFILE=teamcloud-tf pnpm --filter @jano/backend probar-agentes
+//   AWS_PROFILE=teamcloud-tf pnpm --filter @jano/backend probar-agentes --cuentas 3 --region "Comunitat Valenciana"
 //
 // Toma agencias de viajes reales de OpenStreetMap en la región, lee su web con el
 // LectorWeb (páginas elegidas por el modelo) y pasa cada una por el Account Finder,

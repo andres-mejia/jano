@@ -1,5 +1,5 @@
 // Alta de una empresa cliente y de su primer owner (spec 007, US1).
-//   AWS_PROFILE=fintrack-dev pnpm --filter @jano/backend alta-tenant \
+//   AWS_PROFILE=teamcloud-tf pnpm --filter @jano/backend alta-tenant \
 //     --tenant tenant-faro --nombre "Faro Ingeniería" --owner ana@faro.example [--nombre-owner "Ana"]
 import { altaTenant } from "../src/application/operaciones";
 import { argumentos, obligatorio } from "./lib/entorno";

@@ -1,5 +1,5 @@
 // Suspende o reactiva una empresa cliente (spec 007, US5).
-//   AWS_PROFILE=fintrack-dev pnpm --filter @jano/backend suspender-tenant --tenant tenant-faro [--reactivar]
+//   AWS_PROFILE=teamcloud-tf pnpm --filter @jano/backend suspender-tenant --tenant tenant-faro [--reactivar]
 import { cambiarSuspension } from "../src/application/operaciones";
 import { argumentos, obligatorio } from "./lib/entorno";
 import { operar } from "./lib/operacion";

@@ -7,7 +7,7 @@
 # plan revisado (AGENTS.md §8).
 #
 # Uso:
-#   aws sso login --profile fintrack-dev
+#   aws login --profile teamcloud
 #   infra/scripts/deploy-dev.sh                 # plan + confirmación + apply
 #   infra/scripts/deploy-dev.sh --plan-only     # solo plan
 #   infra/scripts/deploy-dev.sh -- -var foo=bar     # args extra para plan
@@ -16,7 +16,7 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ENV_DIR="${SCRIPT_DIR}/../environments/dev"
-PROFILE="${AWS_PROFILE_JANO:-fintrack-dev}"
+PROFILE="${AWS_PROFILE_JANO:-teamcloud-tf}"
 REGION="eu-west-1"
 
 PLAN_ONLY=""
