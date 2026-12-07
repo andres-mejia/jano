@@ -22,8 +22,8 @@
         "iam:DeleteOpenIDConnectProvider"
       ],
       "Resource": [
-        "arn:aws:iam::966378755474:role/jano-dev-github-actions",
-        "arn:aws:iam::966378755474:oidc-provider/token.actions.githubusercontent.com"
+        "arn:aws:iam::417032138187:role/jano-dev-github-actions",
+        "arn:aws:iam::417032138187:oidc-provider/token.actions.githubusercontent.com"
       ]
     },
     {
@@ -131,8 +131,8 @@
       "NotResource": [
         "arn:aws:s3:::jano-*",
         "arn:aws:s3:::jano-*/*",
-        "arn:aws:s3:::fenora-terraform-state-966378755474",
-        "arn:aws:s3:::fenora-terraform-state-966378755474/jano/*"
+        "arn:aws:s3:::fenora-terraform-state-417032138187",
+        "arn:aws:s3:::fenora-terraform-state-417032138187/jano/*"
       ]
     },
     {
@@ -147,8 +147,8 @@
         "s3:DeleteObject"
       ],
       "Resource": [
-        "arn:aws:s3:::fenora-terraform-state-966378755474",
-        "arn:aws:s3:::fenora-terraform-state-966378755474/*"
+        "arn:aws:s3:::fenora-terraform-state-417032138187",
+        "arn:aws:s3:::fenora-terraform-state-417032138187/*"
       ]
     },
     {
@@ -156,9 +156,9 @@
       "Effect": "Deny",
       "Action": "dynamodb:*",
       "NotResource": [
-        "arn:aws:dynamodb:*:966378755474:table/jano-*",
-        "arn:aws:dynamodb:*:966378755474:table/jano-*/*",
-        "arn:aws:dynamodb:eu-west-1:966378755474:table/fenora-terraform-locks"
+        "arn:aws:dynamodb:*:417032138187:table/jano-*",
+        "arn:aws:dynamodb:*:417032138187:table/jano-*/*",
+        "arn:aws:dynamodb:eu-west-1:417032138187:table/fenora-terraform-locks"
       ]
     },
     {
@@ -170,7 +170,7 @@
         "dynamodb:DeleteItem",
         "dynamodb:DescribeTable"
       ],
-      "Resource": "arn:aws:dynamodb:eu-west-1:966378755474:table/fenora-terraform-locks"
+      "Resource": "arn:aws:dynamodb:eu-west-1:417032138187:table/fenora-terraform-locks"
     },
     {
       "Sid": "NoEngancharPoliticasDeAdministradorANadie",

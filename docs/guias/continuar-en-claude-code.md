@@ -1,6 +1,6 @@
 # Continuar en Claude Code (VS Code) con Spec Kit
 
-Guía para retomar el trabajo en local. El repo queda en `~/py/jano`; la cuenta AWS es la de Fenora y Cardea y el perfil local es `fintrack-dev`.
+Guía para retomar el trabajo en local. El repo queda en `~/py/jano`; la cuenta AWS es la de Fenora y Cardea y el perfil local es `teamcloud-tf`.
 
 ## 1. Preparar el entorno (una vez)
 
@@ -14,8 +14,8 @@ npm i -g pnpm@10.4.0
 pnpm install
 pnpm type-check && pnpm build && pnpm test
 
-aws sso login --profile fintrack-dev
-aws sts get-caller-identity --profile fintrack-dev
+aws login --profile teamcloud
+aws sts get-caller-identity --profile teamcloud-tf
 
 # Spec Kit (GitHub), versión estable desde PyPI. Si no tienes uv: https://docs.astral.sh/uv/
 uv tool install --force specify-cli
@@ -65,16 +65,16 @@ Pégalo tal cual en Claude Code dentro de `~/py/jano`:
 Estás en ~/py/jano, el monorepo de Jano (equipo comercial de IA para pymes B2B). Lee en este orden: CLAUDE.md, AGENTS.md, .specify/memory/constitution.md, docs/ADR/ADR-001-monorepo-y-plataforma.md, docs/ADR/ADR-002-ia-decide-motor-ejecuta.md, docs/guias/continuar-en-claude-code.md y specs/002-infra-dev-aws/{spec,plan,tasks}.md. No resumas lo leído; actúa.
 
 Contexto que no está en el repo:
-- La cuenta AWS es la misma que Fenora (~/py/fintrack, repo andres-mejia/fintrack) y que Cardea (~/py/cardea). Si falta alguno de los dos clones, clónalo en solo lectura para consultar infra/modules. Perfil local: `aws sso login --profile fintrack-dev`, ya iniciado. Región eu-west-1. Estado de Terraform compartido: bucket fenora-terraform-state-<ACCOUNT_ID> (obtén el ID con sts) y tabla fenora-terraform-locks, con la clave jano/dev/terraform.tfstate que ya fija infra/environments/dev/backend.tf.
+- La cuenta AWS es la misma que Fenora (~/py/fintrack, repo andres-mejia/fintrack) y que Cardea (~/py/cardea). Si falta alguno de los dos clones, clónalo en solo lectura para consultar infra/modules. Perfil local: `aws login --profile teamcloud`, ya iniciado. Región eu-west-1. Estado de Terraform compartido: bucket fenora-terraform-state-<ACCOUNT_ID> (obtén el ID con sts) y tabla fenora-terraform-locks, con la clave jano/dev/terraform.tfstate que ya fija infra/environments/dev/backend.tf.
 - Jano sigue el mismo lineamiento que Cardea en todo lo transversal de la cuenta: subdominios de tekhos.com (jano.tekhos.com y jano-app.tekhos.com) sobre la zona existente de Route 53; reutilizar el rule set de recepción SES de tekhos.com con una regla para jano@tekhos.com y la misma redirección que Cardea; rol de apply con el patrón Fenora (política de arranque Allow * con caducidad y Deny de guarda, pegada por CLI una vez) y rol de plan de solo lectura para PR. Donde Cardea ya resolvió algo (Terraform de dominio, SES, OIDC, Amplify), copia la forma desde ~/py/cardea cambiando nombres cardea-* por jano-*; no reinventes.
 - Trabajamos con Spec-Driven Development usando Spec Kit (comandos /speckit-*). La spec 001 está en main; la 002 (infra dev) tiene spec, plan y tasks cerrados y es la que toca ahora. El backend será TypeScript (ADR-001).
 - Identidad git: Andrés Mejía <49398769+andres-mejia@users.noreply.github.com>. Nunca una identidad de IA, nunca Co-Authored-By de IA, nunca emojis en commits. Parada obligatoria antes de cualquier push o PR: me reportas rama, ficheros, mensaje y validaciones y esperas mi OK.
 
 Tarea de esta sesión:
-1. Comprueba el entorno: `pnpm type-check && pnpm build && pnpm test` en verde; `aws sts get-caller-identity --profile fintrack-dev` devuelve la cuenta; `terraform -chdir=infra/environments/dev init -backend=false && terraform -chdir=infra/environments/dev validate`.
+1. Comprueba el entorno: `pnpm type-check && pnpm build && pnpm test` en verde; `aws sts get-caller-identity --profile teamcloud-tf` devuelve la cuenta; `terraform -chdir=infra/environments/dev init -backend=false && terraform -chdir=infra/environments/dev validate`.
 2. La rama docs/lineamiento-cardea lleva las decisiones de la 002. Ábrele el PR contra main (parada obligatoria antes) con la evidencia del paso 1 en el cuerpo, sin atribución de IA, y pídeme que lo fusione.
 3. Ejecuta /speckit-analyze sobre specs/002-infra-dev-aws para comprobar que spec, plan y tasks son coherentes con la constitución. Si encuentra algo, corrígelo y dímelo.
-4. Crea la rama infra/dev-base desde main (cuando el PR esté fusionado) y ejecuta /speckit-implement sobre specs/002-infra-dev-aws/tasks.md por fases, empezando por la fase 0 (inventario de ~/py/fintrack y ~/py/cardea). Antes de cada `terraform apply` me enseñas el plan y esperas mi OK; aplica con `-var aws_profile=fintrack-dev`. Replica la forma de los módulos de Fenora y Cardea (naming jano-dev-*, tags, variables, outputs, comentarios de decisión), no su contenido literal, y deja fuera VPC para Lambda, NAT, RDS Proxy, ECR, passkeys e IdP sociales salvo que yo te diga que unifiquemos Aurora con el patrón de Cardea.
+4. Crea la rama infra/dev-base desde main (cuando el PR esté fusionado) y ejecuta /speckit-implement sobre specs/002-infra-dev-aws/tasks.md por fases, empezando por la fase 0 (inventario de ~/py/fintrack y ~/py/cardea). Antes de cada `terraform apply` me enseñas el plan y esperas mi OK; aplica con `-var aws_profile=teamcloud-tf`. Replica la forma de los módulos de Fenora y Cardea (naming jano-dev-*, tags, variables, outputs, comentarios de decisión), no su contenido literal, y deja fuera VPC para Lambda, NAT, RDS Proxy, ECR, passkeys e IdP sociales salvo que yo te diga que unifiquemos Aurora con el patrón de Cardea.
 5. Al cerrar cada fase: `terraform fmt -recursive`, `terraform validate`, commit en infra/dev-base y parada para el OK. La fase 6 incluye pegar por CLI la política de arranque del rol de apply con el mismo comando que usamos en Cardea; me lo enseñas antes de ejecutarlo.
 
 Pregúntame lo que necesites decidir yo; lo que sea una convención del repo o algo ya resuelto en Cardea, aplícalo sin preguntar.

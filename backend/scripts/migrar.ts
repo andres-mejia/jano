@@ -1,5 +1,5 @@
 // Aplica las migraciones pendientes y prepara el rol de la API (spec 007, T010).
-//   AWS_PROFILE=fintrack-dev pnpm --filter @jano/backend migrar
+//   AWS_PROFILE=teamcloud-tf pnpm --filter @jano/backend migrar
 //
 // El secreto jano/<env>/aurora-api lo crea Terraform vacío: la primera vez se genera
 // aquí la contraseña y se guarda; después se reutiliza. En los dos casos se fija en

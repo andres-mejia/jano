@@ -1,6 +1,6 @@
 # Despliegue del entorno dev
 
-Runbook de `infra/` (spec 002). Cuenta `966378755474`, región `eu-west-1`, compartida con Fenora y Cardea. El decidir qué se replica de cada una está en `specs/002-infra-dev-aws/research.md`.
+Runbook de `infra/` (spec 002). Cuenta `417032138187`, región `eu-west-1`, compartida con Fenora y Cardea. El decidir qué se replica de cada una está en `specs/002-infra-dev-aws/research.md`.
 
 ## Qué existe fuera de Terraform
 
@@ -19,7 +19,7 @@ Runbook de `infra/` (spec 002). Cuenta `966378755474`, región `eu-west-1`, comp
 ## Desplegar a mano
 
 ```bash
-aws sso login --profile fintrack-dev
+aws login --profile teamcloud
 infra/scripts/deploy-dev.sh --plan-only          # init + validate + plan
 infra/scripts/deploy-dev.sh                      # lo mismo y, tras escribir «si», apply del plan guardado
 ```
@@ -45,7 +45,7 @@ Variables: los valores por defecto de `infra/environments/dev/variables.tf` son 
    ```
    Por variable de entorno y no con `-var`, para que el token no quede en la línea de comandos. Si llega vacío o con texto que no es un token, Amplify responde `There was an issue setting up your repository` con `Bad credentials` dentro.
    Si las apps ya existían sin conexión, se recrean añadiendo `-replace=module.landing.aws_amplify_app.this -replace=module.app_hosting.aws_amplify_app.this`.
-2. **Empresas y usuarios (spec 007).** No hay registro abierto: el equipo de Jano da de alta cada empresa y su primer owner, que recibe un correo de Cognito; después el owner invita a su equipo desde **Equipo** en la app. Con `AWS_PROFILE=fintrack-dev` y el entorno ya inicializado (los scripts leen las salidas de Terraform):
+2. **Empresas y usuarios (spec 007).** No hay registro abierto: el equipo de Jano da de alta cada empresa y su primer owner, que recibe un correo de Cognito; después el owner invita a su equipo desde **Equipo** en la app. Con `AWS_PROFILE=teamcloud-tf` y el entorno ya inicializado (los scripts leen las salidas de Terraform):
    ```bash
    pnpm --filter @jano/backend alta-tenant --tenant tenant-faro --nombre "Faro Ingeniería" --owner ana@faro.example
    pnpm --filter @jano/backend suspender-tenant --tenant tenant-faro            # --reactivar para deshacer
@@ -62,7 +62,7 @@ Variables: los valores por defecto de `infra/environments/dev/variables.tf` son 
    El secreto se carga desde el JSON sin imprimir el valor (`create-secret` la primera vez, `put-secret-value` al rotar) y después `deploy-dev.sh`:
    ```bash
    ( umask 077; jq -c '{client_id: .web.client_id, client_secret: .web.client_secret}' .credentials/client_secret_*.json > /tmp/g.json )
-   aws secretsmanager put-secret-value --secret-id jano/dev/google-oauth --secret-string file:///tmp/g.json --profile fintrack-dev
+   aws secretsmanager put-secret-value --secret-id jano/dev/google-oauth --secret-string file:///tmp/g.json --profile teamcloud-tf
    shred -u /tmp/g.json
    ```
 
@@ -79,7 +79,7 @@ Variables: los valores por defecto de `infra/environments/dev/variables.tf` son 
 cd infra/environments/dev
 # Aurora (la primera llamada tras la pausa da DatabaseResumingException: reintentar)
 aws rds-data execute-statement --resource-arn "$(terraform output -raw aurora_cluster_arn)" \
-  --secret-arn "$(terraform output -raw aurora_secret_arn)" --database jano_dev --sql "select 1" --profile fintrack-dev
+  --secret-arn "$(terraform output -raw aurora_secret_arn)" --database jano_dev --sql "select 1" --profile teamcloud-tf
 # Formulario
 curl -s -X POST "$(terraform output -raw waitlist_endpoint_url)" -H 'content-type: application/json' \
   -d '{"email":"prueba@example.com"}' -w ' %{http_code}\n'

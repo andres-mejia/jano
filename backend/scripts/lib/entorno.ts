@@ -14,7 +14,7 @@ import type { Ejecutor } from "./migraciones";
 /**
  * Configuración de los scripts operativos: salidas de Terraform del entorno
  * (`infra/environments/<env>`, ya inicializado). Credenciales del perfil SSO en
- * local (`AWS_PROFILE=fintrack-dev`) o de OIDC en CI.
+ * local (`AWS_PROFILE=teamcloud-tf`) o de OIDC en CI.
  */
 export interface Entorno {
   readonly clusterArn: string;

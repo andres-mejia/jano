@@ -16,7 +16,7 @@ import unittest
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 POLITICA = os.path.join(RAIZ, "infra", "bootstrap", "politica-arranque-ci.json")
-CUENTA = "966378755474"
+CUENTA = "417032138187"
 ROL_CI = f"arn:aws:iam::{CUENTA}:role/jano-dev-github-actions"
 OIDC = f"arn:aws:iam::{CUENTA}:oidc-provider/token.actions.githubusercontent.com"
 ESTADO = f"arn:aws:s3:::fenora-terraform-state-{CUENTA}"

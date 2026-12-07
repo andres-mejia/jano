@@ -1,5 +1,5 @@
 # Copia a terraform.tfvars (ignorado por git).
-aws_profile        = "fintrack-dev"
+aws_profile        = "teamcloud-tf"
 parent_zone_name   = "tekhos.com"
 landing_fqdn       = "jano.tekhos.com"
 app_fqdn           = "jano-app.tekhos.com"

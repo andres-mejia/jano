@@ -1,5 +1,5 @@
 // Lleva a la base de datos un tenant que existía solo en Cognito (spec 007, T022). Idempotente.
-//   AWS_PROFILE=fintrack-dev pnpm --filter @jano/backend importar-tenant --tenant tenant-rumbonorte --nombre "Rumbo Norte"
+//   AWS_PROFILE=teamcloud-tf pnpm --filter @jano/backend importar-tenant --tenant tenant-rumbonorte --nombre "Rumbo Norte"
 import { importarTenant } from "../src/application/operaciones";
 import { argumentos, obligatorio } from "./lib/entorno";
 import { operar } from "./lib/operacion";
